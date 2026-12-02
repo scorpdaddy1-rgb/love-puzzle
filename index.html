@@ -1,724 +1,458 @@
-<!DOCTYPE html><html lang="en">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Our Little Love Game ❤️</title><style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100811">
+<title>Love Quest | Milly ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:18px;
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(ellipse at top,#55152e,#1b0b19 55%,#080609);
+ color:#fff;font-family:Arial,sans-serif;
+ overflow-x:hidden
 }
-
-body {
-    min-height: 100vh;
-    font-family: Arial, Helvetica, sans-serif;
-    color: white;
-    background:
-        radial-gradient(circle at top, #5b0038 0%, transparent 40%),
-        linear-gradient(135deg, #10000d, #260016, #050005);
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    padding: 18px;
-    overflow-x: hidden;
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.float{
+ position:absolute;bottom:-40px;color:#ff75a7;
+ animation:rise linear forwards
 }
-
-/* Floating hearts */
-
-.heart-float {
-    position: fixed;
-    bottom: -30px;
-    font-size: 20px;
-    animation: floatHeart linear infinite;
-    opacity: 0.7;
-    pointer-events: none;
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
 }
-
-@keyframes floatHeart {
-    from {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-
-    20% {
-        opacity: 0.8;
-    }
-
-    to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
+.app{width:100%;max-width:450px;position:relative;z-index:2}
+.card{
+ background:rgba(29,12,25,.96);
+ border:1px solid #963e63;border-radius:23px;
+ padding:25px 20px;text-align:center;
+ box-shadow:0 15px 60px #0009
 }
-
-/* Main card */
-
-.container {
-    width: 100%;
-    max-width: 520px;
-
-    padding: 28px 22px;
-
-    border-radius: 28px;
-
-    background: rgba(255,255,255,0.08);
-
-    border: 1px solid rgba(255,255,255,0.15);
-
-    backdrop-filter: blur(18px);
-
-    box-shadow:
-        0 0 40px rgba(255,0,130,0.25),
-        inset 0 0 20px rgba(255,255,255,0.03);
-
-    text-align: center;
-
-    position: relative;
-    z-index: 5;
+.hidden{display:none!important}
+.logo{font-size:11px;letter-spacing:4px;color:#f5a1c0}
+h1{font-size:34px;color:#ff8eb5;margin:15px 0}
+h2{font-size:22px;color:#ffc1d6}
+p{color:#ead0da;line-height:1.65}
+.small{font-size:12px;color:#d99bb5}
+.heart{font-size:48px;margin:12px}
+input{
+ width:100%;padding:15px;margin:12px 0;
+ background:#1c101b;color:white;
+ border:1px solid #b74e79;border-radius:12px;
+ font-size:18px;text-align:center
 }
-
-/* Heart */
-
-.main-heart {
-    font-size: 58px;
-    animation: heartbeat 1.4s infinite;
-    margin-bottom: 8px;
+button{
+ width:100%;padding:14px;margin-top:10px;
+ border:1px solid #bd527b;border-radius:12px;
+ background:#47182f;color:white;font-size:15px;
+ cursor:pointer
 }
-
-@keyframes heartbeat {
-    0%,100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.15);
-    }
+button:disabled{opacity:.5}
+button:active{transform:scale(.98)}
+.primary{background:linear-gradient(120deg,#a52f62,#e34d82);font-weight:bold}
+.progress{height:8px;background:#48243a;border-radius:20px;overflow:hidden;margin:18px 0}
+.bar{height:100%;width:0;background:#ff78a9;transition:.3s}
+#feedback{min-height:45px;color:#ffb4cc;font-size:14px;line-height:1.5;margin-top:10px}
+.stats{display:flex;justify-content:space-between;color:#f4b5cc;font-size:13px}
+#music{
+ position:fixed;top:12px;right:12px;width:auto;
+ padding:9px 12px;margin:0;z-index:5
 }
-
-h1 {
-    color: #ff5eae;
-    margin-bottom: 12px;
-    font-size: 30px;
+#gateMessage{color:#ff9fbd}
+.letter{
+ border:1px solid #9b496c;padding:17px;
+ border-radius:15px;background:#281222;
+ text-align:left
 }
-
-.subtitle {
-    color: #ead7e2;
-    line-height: 1.6;
-    margin-bottom: 24px;
-}
-
-/* Buttons */
-
-button {
-    width: 100%;
-    padding: 15px;
-
-    border: none;
-    border-radius: 14px;
-
-    color: white;
-
-    font-size: 17px;
-    font-weight: bold;
-
-    cursor: pointer;
-
-    background:
-        linear-gradient(90deg, #ff087c, #ff4ca3);
-
-    box-shadow: 0 8px 20px rgba(255,0,120,0.25);
-
-    transition: 0.2s;
-}
-
-button:hover {
-    transform: translateY(-2px);
-}
-
-button:active {
-    transform: scale(0.97);
-}
-
-/* Progress */
-
-.progress {
-    color: #ff9acb;
-    font-size: 14px;
-    margin-bottom: 12px;
-}
-
-/* Progress bar */
-
-.progress-container {
-    width: 100%;
-    height: 7px;
-
-    background: rgba(255,255,255,0.12);
-
-    border-radius: 20px;
-
-    margin-bottom: 24px;
-
-    overflow: hidden;
-}
-
-.progress-bar {
-    height: 100%;
-    width: 0%;
-
-    background: linear-gradient(
-        90deg,
-        #ff1685,
-        #ff8ac5
-    );
-
-    border-radius: 20px;
-
-    transition: width 0.4s ease;
-}
-
-/* Question */
-
-.question {
-    font-size: 21px;
-    font-weight: bold;
-
-    line-height: 1.5;
-
-    margin-bottom: 20px;
-
-    color: #fff;
-}
-
-/* Answer */
-
-input {
-    width: 100%;
-
-    padding: 15px;
-
-    border-radius: 13px;
-
-    border: none;
-    outline: none;
-
-    font-size: 16px;
-
-    background: rgba(255,255,255,0.96);
-
-    color: #222;
-
-    margin-bottom: 14px;
-}
-
-input::placeholder {
-    color: #777;
-}
-
-/* Message */
-
-.message {
-    min-height: 25px;
-
-    margin-top: 12px;
-
-    color: #ff9dca;
-
-    font-size: 14px;
-
-    line-height: 1.4;
-}
-
-/* Hidden */
-
-.hidden {
-    display: none;
-}
-
-/* Final */
-
-.final-heart {
-    font-size: 70px;
-
-    animation: heartbeat 1.4s infinite;
-
-    margin-bottom: 10px;
-}
-
-.poem {
-    margin-top: 20px;
-
-    text-align: left;
-
-    line-height: 1.8;
-
-    color: #f6dce9;
-
-    white-space: pre-line;
-
-    font-size: 16px;
-}
-
-.final-title {
-    color: #ff69b4;
-}
-
-.restart {
-    margin-top: 25px;
-
-    background:
-        rgba(255,255,255,0.10);
-
-    border: 1px solid rgba(255,255,255,0.15);
-}
-
-/* Question transition */
-
-.fade {
-    animation: fadeIn 0.4s ease;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-</style></head><body><!-- Floating hearts --><div class="heart-float" style="left:8%; animation-duration:9s;">❤️</div>
-<div class="heart-float" style="left:22%; animation-duration:12s;">💕</div>
-<div class="heart-float" style="left:42%; animation-duration:10s;">💗</div>
-<div class="heart-float" style="left:65%; animation-duration:14s;">💖</div>
-<div class="heart-float" style="left:82%; animation-duration:11s;">💘</div><div class="container"><!-- START SCREEN --><div id="startScreen"><div class="main-heart">
-    ❤️
-</div>
-
-<h1>
-    Our Little Love Game
-</h1>
-
-<p class="subtitle">
-    30 questions.<br>
-    A little teasing.<br>
-    A little drama.<br>
-    A lot of love. 💕
-    <br><br>
-    Let's see how well you know
-    <strong>us</strong>.
-</p>
-
-<button onclick="startPuzzle()">
-    Start the Game 💌
-</button>
-
-</div><!-- QUIZ SCREEN --><div id="quizScreen" class="hidden"><div class="main-heart">
-    💗
-</div>
-
-<div class="progress" id="progress">
-    Question 1 of 30
-</div>
-
-<div class="progress-container">
-    <div
-        class="progress-bar"
-        id="progressBar">
-    </div>
-</div>
-
-<div id="questionArea">
-
-    <div
-        class="question"
-        id="question">
-    </div>
-
-    <input
-        type="text"
-        id="answer"
-        placeholder="Type your answer..."
-        autocomplete="off"
-    >
-
-    <button onclick="submitAnswer()">
-        Next ❤️
-    </button>
-
-    <div
-        class="message"
-        id="message">
-    </div>
+</style>
+</head>
+
+<body>
+<div id="hearts"></div>
+<button id="music" onclick="toggleMusic()">♫ Music OFF</button>
+
+<div class="app">
+
+<!-- SECRET ENTRANCE -->
+<section class="card" id="gate">
+ <div class="logo">A PRIVATE LOVE ADVENTURE</div>
+ <div class="heart">🔐❤️</div>
+ <h1>LOVE QUEST</h1>
+ <h2>Welcome, Milly</h2>
+ <p>A special adventure is waiting for you.</p>
+ <p class="small">ENTER YOUR SECRET CODE</p>
+ <form onsubmit="unlock(event)">
+  <input id="password" type="password"
+   placeholder="Enter secret code" inputmode="numeric"
+   autocomplete="off" required>
+  <button class="primary">UNLOCK MY ADVENTURE ❤️</button>
+ </form>
+ <p id="gateMessage"></p>
+ <p class="small">PREPARED BY SCOP COMMANDER</p>
+</section>
+
+<!-- WELCOME -->
+<section class="card hidden" id="welcome">
+ <div class="logo">THE SECRET DOOR IS OPEN</div>
+ <div class="heart">💗</div>
+ <h1>HEY MILLY!</h1>
+ <p>Welcome to your own little adventure.</p>
+ <p>20 challenging puzzles. Three chances on every level. One final surprise.</p>
+ <h2>Ready to test your mind?</h2>
+ <button class="primary" onclick="startGame()">START THE ADVENTURE ❤️</button>
+</section>
+
+<!-- GAME -->
+<section class="card hidden" id="game">
+ <div class="logo">LOVE QUEST • V3</div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="stats">
+  <span id="counter">LEVEL 1 OF 20</span>
+  <span id="lives">❤️❤️❤️</span>
+ </div>
+ <h2 id="question"></h2>
+ <p id="description"></p>
+ <div id="answers"></div>
+ <div id="feedback"></div>
+ <button class="primary hidden" id="next" onclick="nextLevel()">CONTINUE ❤️</button>
+</section>
+
+<!-- ENDING -->
+<section class="card hidden" id="ending">
+ <div class="heart">💌</div>
+ <div class="logo">MISSION COMPLETED</div>
+ <h1>YOU DID IT, MILLY!</h1>
+ <h2>20 LEVELS COMPLETE!</h2>
+ <p id="scoreText"></p>
+ <div class="letter">
+  <h2>A letter from Scop Commander ❤️</h2>
+  <p>
+   Dear Milly,
+   <br><br>
+   I created this little adventure to give you
+   something different, something fun and something
+   to remember.
+   <br><br>
+   Even when distance keeps us in different places,
+   we can still share laughter, conversations,
+   memories and dreams.
+   <br><br>
+   I hope this little game made you smile.
+   You are special, and I am glad our paths crossed.
+   <br><br>
+   With warm thoughts,
+   <br>
+   <b>Scop Commander</b>
+  </p>
+ </div>
+ <h2>THE END? ❤️</h2>
+ <button onclick="restart()">PLAY AGAIN</button>
+</section>
 
 </div>
 
-</div><!-- FINAL SCREEN --><div id="finalScreen" class="hidden"><div class="final-heart">
-    💖
-</div>
+<script>
 
-<h1 class="final-title">
-    You Made It! 🥹❤️
-</h1>
+/* SECRET CODE: SHA-256 HASH OF 2026 */
+const SECRET_HASH =
+"158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab";
 
-<p class="subtitle">
-    30 questions later...
-    and somehow I still want more of you. 😂❤️
-</p>
+async function unlock(event){
+ event.preventDefault();
 
+ const entered=document.getElementById("password").value;
+ const digest=await crypto.subtle.digest(
+  "SHA-256",new TextEncoder().encode(entered)
+ );
+ const hash=Array.from(new Uint8Array(digest))
+  .map(b=>b.toString(16).padStart(2,"0")).join("");
 
-<div class="poem">
+ if(hash===SECRET_HASH){
+  show("welcome");
+ }else{
+  document.getElementById("gateMessage").textContent=
+   "Wrong code! Try again, Milly ❤️";
+  document.getElementById("password").value="";
+ }
+}
 
-My love,
+const levels=[
 
-Maybe we're separated by distance,
-but somehow you still manage
-to feel close to my heart.
+["🧩 Level 1 — The Distance Riddle",
+"Two people live in different cities. They cannot meet today, but want to keep their connection strong. Which combination helps most?",
+["Trust, effort and communication","Expensive gifts and promises","Guessing each other's thoughts"],0,
+"Trust, effort and communication help people stay connected."],
 
-I miss the conversations,
-the random jokes,
-the little moments,
-and even the ridiculous drama
-we sometimes create. 😂❤️
+["🔐 Level 2 — The Number Pattern",
+"Find the missing number: 2, 6, 12, 20, 30, __",
+["36","40","42"],2,
+"The differences are 4, 6, 8, 10 and then 12. The answer is 42."],
 
-If distance could hear us,
-it would probably be tired
-of trying to keep us apart.
+["❤️ Level 3 — The Heart Equation",
+"If HONESTY + RESPECT = TRUST, what happens when honesty is missing?",
+["Trust may become weaker","Trust automatically doubles","Nothing changes"],0,
+"Honesty is an important foundation of trust."],
 
-There are days when I wish
-I could simply close the distance,
-sit beside you,
-laugh with you,
-and forget about the kilometres
-between us.
+["🌹 Level 4 — The Flower Code",
+"A rose costs 5 points, a heart costs 3 points. If two roses and three hearts are combined, what is the total?",
+["16 points","19 points","21 points"],1,
+"2 × 5 + 3 × 3 = 19."],
 
-Until that day comes,
-I'll keep collecting the little moments
-we create from far away.
+["🧠 Level 5 — The Logic Test",
+"All roses are flowers. Some flowers are red. Which statement must be true?",
+["All roses are red","All red things are roses","All roses are flowers"],2,
+"The only statement guaranteed by the information is that all roses are flowers."],
 
-Your messages.
-Your jokes.
-Your moods.
-Your beautiful chaos.
+["💌 Level 6 — The Hidden Word",
+"Rearrange these letters to form a word: T R U S T.",
+["START","TRUST","TURNS"],1,
+"TRUST! A small word with a big meaning."],
 
-And honestly...
+["🌍 Level 7 — The Distance Puzzle",
+"Two people are 120 km apart. One travels 35 km towards the other, while the second travels 25 km towards the first. How far apart are they now?",
+["50 km","60 km","70 km"],1,
+"120 - 35 - 25 = 60 km."],
 
-I wouldn't trade our story
-for anything.
+["🕰️ Level 8 — Time Challenge",
+"A conversation starts at 9:47 PM and lasts 1 hour 38 minutes. When does it end?",
+["11:15 PM","11:25 PM","11:35 PM"],1,
+"9:47 + 1 hour 38 minutes = 11:25 PM."],
 
-So whenever you miss me,
-look at the sky,
-smile a little,
-and remember that somewhere out there
-I'm probably thinking about you too. ❤️
+["💭 Level 9 — Read Between the Lines",
+"Someone says they are okay, but also says they had a difficult day. What is the most thoughtful response?",
+["Assume everything is perfect","Ask gently if they want to talk","Demand an explanation"],1,
+"Kindness means making room for honest conversations."],
 
-Thank you for playing my little game.
+["🔎 Level 10 — Missing Letters",
+"Complete the word: C _ N N E C T I O N.",
+["A","O","E"],1,
+"CONNECTION! You have reached the halfway point."],
 
-And congratulations...
+["💞 Level 11 — The Relationship Equation",
+"A relationship has affection but no respect. Which statement makes the most sense?",
+["It has everything it needs","It needs respect to be healthy","Respect is unnecessary"],1,
+"Affection and respect should go together."],
 
-You survived 30 questions
-without running away. 😂😂❤️
+["🧩 Level 12 — The Three Messages",
+"Three messages arrive: one is a joke, one is an apology, and one is a question. Which one most clearly attempts to repair a disagreement?",
+["The joke","The apology","The question"],1,
+"A sincere apology can be an important step towards resolving a disagreement."],
 
-Distance may be long,
+["🌙 Level 13 — The Night Puzzle",
+"If Milly sleeps at 10:45 PM and wakes at 6:20 AM, how long has she slept?",
+["7 hours 15 minutes","7 hours 35 minutes","8 hours 5 minutes"],1,
+"From 10:45 PM to 6:20 AM is 7 hours 35 minutes."],
 
-but my feelings for you
-don't have a distance limit.
+["🗝️ Level 14 — The Riddle",
+"I can be given, kept or broken. I cannot be held in your hands. What am I?",
+["A promise","A photograph","A shadow"],0,
+"A promise! Words carry responsibility."],
 
-❤️
+["✨ Level 15 — The Word Challenge",
+"Which word can be formed using exactly the same letters as LISTEN?",
+["SILENT","LITTLE","LINES"],0,
+"LISTEN and SILENT contain the same letters."],
 
-    <strong>— From me to you, with love.</strong>
+["❤️ Level 16 — The Sequence",
+"Find the next number: 1, 1, 2, 3, 5, 8, __",
+["11","13","15"],1,
+"Each number is the sum of the two previous numbers. The answer is 13."],
 
-</div>
+["🧠 Level 17 — The Letter Mystery",
+"If A=1, B=2, C=3 and so on, what is the total value of LOVE?",
+["48","54","56"],1,
+"L=12, O=15, V=22, E=5. Total = 54."],
 
+["💗 Level 18 — The Memory Test",
+"Which is most likely to make a shared memory meaningful?",
+["The attention and feelings behind it","How expensive everything was","How many people watched"],0,
+"Meaning matters more than price."],
 
-<button
-    class="restart"
-    onclick="restartPuzzle()">
+["🔐 Level 19 — The Final Riddle",
+"I grow when shared, become stronger through honesty, and help people feel secure. What am I?",
+["Trust","Silence","Confusion"],0,
+"Trust! One final level remains."],
 
-    Play Again 🔄
-
-</button>
-
-</div></div><script>
-
-/*
-===========================================
-30 LOVE QUESTIONS
-===========================================
-*/
-
-const questions = [
-
-    "😏 What was the first thing about me that caught your attention?",
-
-    "😂 Who starts the drama between us more often?",
-
-    "👀 Who gets jealous more easily?",
-
-    "❤️ What do I do that secretly makes you smile?",
-
-    "🥹 What do you miss most about me?",
-
-    "😏 What's one thing about my personality you find irresistible?",
-
-    "😂 If we spent a whole day together, what trouble would we get into?",
-
-    "💕 What's your favorite memory of us?",
-
-    "👀 If I suddenly appeared beside you, what would you say first?",
-
-    "😂 Who would win an argument between us?",
-
-    "💌 What's one message from me you still remember?",
-
-    "🥹 What's the hardest part about being far away from me?",
-
-    "😈 Who is more likely to start playful trouble?",
-
-    "❤️ What's one thing you never want to change about us?",
-
-    "🎬 If our relationship were a movie, what would you call it?",
-
-    "😂 What's the funniest thing about me?",
-
-    "👀 What nickname would you secretly give me?",
-
-    "💕 What's one thing you wish we could do together right now?",
-
-    "🌹 What would your perfect date with me look like?",
-
-    "🥹 When do you miss me the most?",
-
-    "😂 What's one silly thing you'd probably tease me about forever?",
-
-    "😏 What's something I say that always gets your attention?",
-
-    "❤️ What's one thing that makes our relationship special to you?",
-
-    "👀 If you could teleport to me for one hour, what would we do?",
-
-    "😂 Who would be more dramatic during an argument?",
-
-    "💌 What's one thing you've always wanted to tell me but never did?",
-
-    "🥹 What's one moment with me you'd love to relive?",
-
-    "❤️ Where do you imagine us a year from now?",
-
-    "😏 Describe our relationship using only three words.",
-
-    "💖 Finish this sentence: \"No matter how far apart we are, I...\""
+["👑 Level 20 — The Final Mission",
+"Decode the initials S.C. Who created this adventure especially for Milly?",
+["Secret Code Master","Scop Commander","Someone unknown"],1,
+"Mission completed! Scop Commander prepared this adventure for you, Milly. ❤️"]
 
 ];
 
+let current=0;
+let lives=3;
+let score=0;
+let finished=false;
 
-let currentQuestion = 0;
-
-
-/*
-===========================================
-START
-===========================================
-*/
-
-function startPuzzle() {
-
-    currentQuestion = 0;
-
-    document
-        .getElementById("startScreen")
-        .classList.add("hidden");
-
-    document
-        .getElementById("quizScreen")
-        .classList.remove("hidden");
-
-    showQuestion();
+function show(id){
+ ["gate","welcome","game","ending"].forEach(name=>{
+  document.getElementById(name).classList.add("hidden");
+ });
+ document.getElementById(id).classList.remove("hidden");
 }
 
-
-
-/*
-===========================================
-SHOW QUESTION
-===========================================
-*/
-
-function showQuestion() {
-
-    const question =
-        document.getElementById("question");
-
-    const progress =
-        document.getElementById("progress");
-
-    const progressBar =
-        document.getElementById("progressBar");
-
-    const answer =
-        document.getElementById("answer");
-
-    const message =
-        document.getElementById("message");
-
-
-    question.classList.remove("fade");
-
-    void question.offsetWidth;
-
-    question.classList.add("fade");
-
-
-    question.textContent =
-        questions[currentQuestion];
-
-
-    progress.textContent =
-        `Question ${currentQuestion + 1} of ${questions.length}`;
-
-
-    const percentage =
-        ((currentQuestion + 1) /
-        questions.length) * 100;
-
-
-    progressBar.style.width =
-        percentage + "%";
-
-
-    answer.value = "";
-
-    message.textContent = "";
-
-    answer.focus();
+function startGame(){
+ current=0;
+ score=0;
+ show("game");
+ showLevel();
 }
 
+function showLevel(){
+ lives=3;
+ finished=false;
 
+ const item=levels[current];
 
-/*
-===========================================
-SUBMIT ANSWER
-===========================================
-*/
+ document.getElementById("counter").textContent=
+ "LEVEL "+(current+1)+" OF 20";
 
-function submitAnswer() {
+ document.getElementById("lives").textContent="❤️❤️❤️";
 
-    const answer =
-        document
-        .getElementById("answer")
-        .value
-        .trim();
+ document.getElementById("bar").style.width=
+ (current/20*100)+"%";
 
+ document.getElementById("question").textContent=item[0];
+ document.getElementById("description").textContent=item[1];
+ document.getElementById("feedback").textContent="";
+ document.getElementById("next").classList.add("hidden");
 
-    const message =
-        document
-        .getElementById("message");
+ const area=document.getElementById("answers");
+ area.innerHTML="";
 
-
-    if (answer === "") {
-
-        message.textContent =
-            "Come on 😂❤️ You have to answer this one!";
-
-        return;
-    }
-
-
-    /*
-    Every question accepts an answer.
-    There are no right or wrong answers.
-    */
-
-    currentQuestion++;
-
-
-    if (currentQuestion >= questions.length) {
-
-        showFinal();
-
-    } else {
-
-        showQuestion();
-
-    }
+ item[2].forEach((answer,index)=>{
+  const b=document.createElement("button");
+  b.textContent=answer;
+  b.onclick=()=>checkAnswer(index);
+  area.appendChild(b);
+ });
 }
 
+function checkAnswer(index){
+ if(finished)return;
 
+ const item=levels[current];
 
-/*
-===========================================
-FINAL SCREEN
-===========================================
-*/
+ if(index===item[3]){
+  finished=true;
+  score++;
 
-function showFinal() {
+  document.getElementById("feedback").textContent=
+   "❤️ CORRECT! "+item[4];
 
-    document
-        .getElementById("quizScreen")
-        .classList.add("hidden");
+  document.querySelectorAll("#answers button").forEach(b=>{
+   b.disabled=true;
+  });
 
+  document.getElementById("next").classList.remove("hidden");
 
-    document
-        .getElementById("finalScreen")
-        .classList.remove("hidden");
+ }else{
+  lives--;
 
+  document.getElementById("lives").textContent=
+   "❤️".repeat(lives)+"🖤".repeat(3-lives);
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+  if(lives>0){
+   document.getElementById("feedback").textContent=
+    "Not quite! Try again. You have "+lives+" chances left.";
+  }else{
+   finished=true;
+
+   document.getElementById("feedback").textContent=
+    "Level revealed! "+item[4];
+
+   document.querySelectorAll("#answers button").forEach(b=>{
+    b.disabled=true;
+   });
+
+   document.getElementById("next").classList.remove("hidden");
+  }
+ }
 }
 
+function nextLevel(){
+ current++;
 
+ if(current>=levels.length){
+  document.getElementById("scoreText").textContent=
+   "Your score: "+score+" / 20. Thank you for playing!";
+  document.getElementById("bar").style.width="100%";
+  show("ending");
+  return;
+ }
 
-/*
-===========================================
-RESTART
-===========================================
-*/
-
-function restartPuzzle() {
-
-    currentQuestion = 0;
-
-
-    document
-        .getElementById("finalScreen")
-        .classList.add("hidden");
-
-
-    document
-        .getElementById("startScreen")
-        .classList.remove("hidden");
-
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+ showLevel();
 }
 
+function restart(){
+ show("welcome");
+}
 
+/* FLOATING HEART ANIMATION */
+function createHeart(){
+ const h=document.createElement("div");
+ h.className="float";
+ h.textContent=["♥","♡","💗","💕"][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+"%";
+ h.style.fontSize=(14+Math.random()*22)+"px";
+ h.style.animationDuration=(5+Math.random()*5)+"s";
+ document.getElementById("hearts").appendChild(h);
+ setTimeout(()=>h.remove(),10500);
+}
+setInterval(createHeart,650);
 
-/*
-===========================================
-ENTER KEY
-===========================================
-*/
+/* ORIGINAL SOFT BACKGROUND TONES */
+let audio=null;
+let musicTimer=null;
+let musicOn=false;
+let noteIndex=0;
 
-document
-    .getElementById("answer")
-    .addEventListener("keydown", function(event) {
+const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
 
-        if (event.key === "Enter") {
+function playNote(){
+ if(!audio||audio.state!=="running")return;
 
-            submitAnswer();
+ const oscillator=audio.createOscillator();
+ const gain=audio.createGain();
 
-        }
+ oscillator.type="sine";
+ oscillator.frequency.value=notes[noteIndex++%notes.length];
 
-    });
+ gain.gain.setValueAtTime(.0001,audio.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.035,audio.currentTime+.12);
+ gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+1.1);
 
-</script></body>
+ oscillator.connect(gain);
+ gain.connect(audio.destination);
+
+ oscillator.start();
+ oscillator.stop(audio.currentTime+1.2);
+}
+
+async function toggleMusic(){
+ if(!audio){
+  audio=new(window.AudioContext||window.webkitAudioContext)();
+ }
+
+ if(!musicOn){
+  await audio.resume();
+  musicOn=true;
+  playNote();
+  musicTimer=setInterval(playNote,1100);
+  document.getElementById("music").textContent="♫ Music ON";
+ }else{
+  musicOn=false;
+  clearInterval(musicTimer);
+  await audio.suspend();
+  document.getElementById("music").textContent="♫ Music OFF";
+ }
+}
+
+</script>
+</body>
 </html>
+
